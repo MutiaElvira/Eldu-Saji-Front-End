@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eldu Saji - POS System</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- External Modular Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOGIN PAGE (Modern Centered Blue Card)
+══════════════════════════════════════════ -->
+<div id="login-page">
+  <div class="login-header">
+    <img src="assets/logo-vertical.png" onerror="this.src='logo-vertical.png'" alt="Eldu Saji" class="logo-img-v"/>
+    <div class="store-title">ELDU-SAJI Coffee &amp; Eatery</div>
+    <div class="store-sub">Jl. Bangau Sakti, Pekanbaru</div>
+  </div>
+
+  <div class="login-card">
+    <!-- Role Switcher Tabs -->
+    <div class="role-tabs">
+      <button class="role-tab active" id="tab-kasir" onclick="switchLoginTab('kasir')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Pegawai
+      </button>
+      <button class="role-tab" id="tab-manajemen" onclick="switchLoginTab('manajemen')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Owner
+      </button>
+    </div>
+
+    <div class="error-msg" id="login-error">Username atau password salah.</div>
+
+    <!-- Pegawai Form Fields -->
+    <div id="fields-kasir">
+      <div class="form-group">
+        <div class="label-row"><label>Username</label></div>
+        <div class="input-wrap">
+          <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <input type="text" id="login-username" placeholder="Masukkan username" autocomplete="username"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="label-row"><label>Password</label></div>
+        <div class="input-wrap">
+          <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="login-password" placeholder="Masukkan password" autocomplete="current-password"/>
+          <button class="eye-btn" onclick="togglePwd('login-password')" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner Form Fields -->
+    <div id="fields-manajemen" class="hidden">
+      <div class="form-group">
+        <div class="label-row">
+          <label>Email / Username Owner</label>
+          <span class="badge-access">Akses Penuh</span>
+        </div>
+        <div class="input-wrap">
+          <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <input type="text" id="login-email" placeholder="owner@eldusaji.com atau owner" autocomplete="username"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="label-row">
+          <label>Password / PIN</label>
+          <span class="label-hint">Lupa PIN?</span>
+        </div>
+        <div class="input-wrap">
+          <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="login-pin" placeholder="Masukkan sandi atau PIN" autocomplete="current-password"/>
+          <button class="eye-btn" onclick="togglePwd('login-pin')" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <button class="btn-login" onclick="doLogin()">
+      Masuk ke Sistem
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+  </div>
+
+  <div class="login-footer-txt">ELDU-SAJI Coffee &amp; Eatery &bull; Jl. Bangau Sakti, Pekanbaru</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PEGAWAI SHELL
+══════════════════════════════════════════ -->
+<div id="pegawai-shell" class="hidden">
+  <nav class="top-nav">
+    <a class="logo" href="#"><img src="assets/logo-horizontal.png" onerror="this.src='logo-horizontal.png'" alt="Eldu Saji" class="logo-img-h"/></a>
+    <div class="top-nav-links">
+      <button class="nav-link active" onclick="switchPegawaiTab('pesanan', this)">Pesanan</button>
+      <button class="nav-link" onclick="switchPegawaiTab('pembayaran', this)">Pembayaran</button>
+      <button class="nav-link" onclick="switchPegawaiTab('riwayat', this)">Riwayat</button>
+    </div>
+    <div class="user-area">
+      <div class="avatar">P</div>
+      <span class="user-name">Pegawai</span>
+      <button class="logout-btn" onclick="doLogout()" title="Keluar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 1. PESANAN PAGE -->
+  <div id="pesanan-page" class="hidden">
+    <div class="menu-panel">
+      <div class="menu-search-row">
+        <div class="search-wrap" style="flex:1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" placeholder="Cari menu..." oninput="filterMenu()" id="menu-search"/>
+        </div>
+        <div class="filter-tabs" id="menu-category-tabs">
+          <button class="filter-tab active" onclick="setCatFilter('Semua',this)">Semua</button>
+          <button class="filter-tab" onclick="setCatFilter('Makanan',this)">Makanan</button>
+          <button class="filter-tab" onclick="setCatFilter('Minuman',this)">Minuman</button>
+        </div>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </div>
+
+    <div class="order-panel">
+      <div class="order-panel-header">
+        <h3>Pesanan Baru</h3>
+        <span class="order-status-badge" id="order-status-badge">Belum disimpan</span>
+      </div>
+      <div class="table-row">
+        <span class="table-label">Nomor meja</span>
+        <input class="table-input" type="number" id="table-num" placeholder="1" min="1" value=""/>
+      </div>
+      <div class="order-items" id="order-items">
+        <div class="empty-order">Belum ada item. Tambahkan dari menu.</div>
+      </div>
+      <div class="order-total-row">
+        <span class="order-total-label">Total harga</span>
+        <span class="order-total-amount" id="order-total">Rp0</span>
+      </div>
+      <div class="order-actions">
+        <button class="btn-save-order" onclick="saveOrder()">Simpan Pesanan</button>
+        <button class="btn-cancel-order" onclick="cancelOrder()">Batalkan Pesanan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PEMBAYARAN PAGE -->
+  <div id="pembayaran-page" class="hidden">
+    <div class="pay-left">
+      <div class="pay-header">
+        <h2>Status Pembayaran</h2>
+        <p>Pilih transaksi, lalu perbarui status setelah pembayaran diterima.</p>
+      </div>
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" placeholder="Cari kode transaksi, contoh TRX002" oninput="filterPayment()" id="pay-search"/>
+      </div>
+      <div class="filter-tabs" id="pay-filter-tabs">
+        <button class="filter-tab active" onclick="setPayFilter('Semua',this)">Semua</button>
+        <button class="filter-tab" onclick="setPayFilter('Belum Lunas',this)">Belum Lunas</button>
+        <button class="filter-tab" onclick="setPayFilter('Lunas',this)">Lunas</button>
+      </div>
+      <div class="trx-list" id="pay-trx-list"></div>
+    </div>
+    <div class="pay-detail card" id="pay-detail-panel">
+      <div class="empty-state"><div class="empty-icon">🧾</div><p>Pilih transaksi dari daftar.</p></div>
+    </div>
+  </div>
+
+  <!-- 3. RIWAYAT PEGAWAI PAGE -->
+  <div id="riwayat-pegawai-page" class="hidden">
+    <div class="rwt-left">
+      <div class="rwt-header">
+        <h2>Riwayat Transaksi</h2>
+        <p>Transaksi yang tersimpan, lengkap dengan status pembayarannya.</p>
+      </div>
+      <div class="rwt-filter-row">
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="setRwtFilter('Semua',this,'pegawai')">Semua</button>
+          <button class="filter-tab" onclick="setRwtFilter('Lunas',this,'pegawai')">Lunas</button>
+          <button class="filter-tab" onclick="setRwtFilter('Belum Lunas',this,'pegawai')">Belum Lunas</button>
+        </div>
+        <span class="filter-count" id="rwt-pegawai-count"></span>
+      </div>
+      <div class="rwt-cards" id="rwt-pegawai-list"></div>
+    </div>
+    <div class="rwt-detail" id="rwt-pegawai-detail">
+      <div class="empty-state"><div class="empty-icon">🧾</div><p>Pilih transaksi dari daftar.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     OWNER SHELL (Sidebar + Main Content)
+══════════════════════════════════════════ -->
+<div id="owner-shell" class="hidden app-shell">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="#">
+      <img src="assets/logo-horizontal.png" onerror="this.src='logo-horizontal.png'" alt="Eldu Saji" class="logo-img-h"/>
+    </a>
+    <nav class="sidebar-nav">
+      <button class="sidebar-link active" id="owner-nav-rekap" onclick="switchOwnerTab('rekap')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Rekapitulasi
+      </button>
+      <button class="sidebar-link" id="owner-nav-menu" onclick="switchOwnerTab('menu')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        Kelola Menu
+      </button>
+      <button class="sidebar-link" id="owner-nav-rwt" onclick="switchOwnerTab('riwayat')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Riwayat Transaksi
+      </button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <div class="avatar" style="background:#0F172A;width:32px;height:32px;font-size:13px">O</div>
+        <div class="sidebar-user-info">
+          <div class="uname">Owner</div>
+          <div class="urole">Akses penuh</div>
+        </div>
+      </div>
+      <button class="sidebar-logout" onclick="doLogout()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Keluar
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content with-sidebar">
+    <!-- 1. REKAPITULASI (DASHBOARD) -->
+    <div id="rekap-page">
+      <div class="page-header-row">
+        <div>
+          <h1 style="font-size:22px;font-weight:800;margin-bottom:2px">Rekapitulasi Pendapatan</h1>
+          <p id="rekap-date-label" style="font-size:13px;color:var(--gray-500)"></p>
+        </div>
+        <button class="date-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Hari ini
+        </button>
+      </div>
+      <div class="rekap-summary" id="rekap-summary"></div>
+      <div class="rekap-bottom">
+        <div class="chart-card">
+          <div class="chart-header">
+            <span class="chart-title">Grafik Penjualan</span>
+          </div>
+          <div class="chart-sub">7 hari terakhir, dalam ribu rupiah</div>
+          <div style="position: relative; height: 180px; width: 100%;">
+            <canvas id="sales-chart"></canvas>
+          </div>
+          <div class="chart-note">Data hari-hari sebelumnya adalah contoh tren penjualan. Batang hari ini mengikuti transaksi aktif.</div>
+        </div>
+        <div class="today-trx-card" id="today-trx-card"></div>
+      </div>
+    </div>
+
+    <!-- 2. KELOLA MENU -->
+    <div id="menu-page" class="hidden">
+      <div class="page-header-row">
+        <div>
+          <h1 style="font-size:22px;font-weight:800;margin-bottom:2px">Kelola Data Menu</h1>
+          <p style="font-size:13px;color:var(--gray-500)">Tambah, ubah, atau hapus menu makanan dan minuman yang tampil di halaman kasir.</p>
+        </div>
+        <button class="btn-tambah" onclick="openAddMenu()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Tambah Menu
+        </button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="setMenuFilter('Semua',this)">Semua</button>
+          <button class="filter-tab" onclick="setMenuFilter('Makanan',this)">Makanan</button>
+          <button class="filter-tab" onclick="setMenuFilter('Minuman',this)">Minuman</button>
+        </div>
+        <span id="menu-count-label" style="font-size:13px;color:var(--gray-500)"></span>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <table class="menu-table" id="menu-table">
+          <thead>
+            <tr>
+              <th>NAMA MENU</th><th>KATEGORI</th><th>HARGA</th><th>AKSI</th>
+            </tr>
+          </thead>
+          <tbody id="menu-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. RIWAYAT OWNER -->
+    <div id="riwayat-owner-page" class="hidden">
+      <div class="page-header" style="margin-bottom:16px">
+        <h1 style="font-size:22px;font-weight:800;margin-bottom:2px">Riwayat Transaksi</h1>
+        <p style="font-size:13px;color:var(--gray-500)">Daftar seluruh transaksi yang tersimpan di sistem.</p>
+      </div>
+      <div class="owner-rwt">
+        <div class="owner-rwt-left">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+            <div class="filter-tabs">
+              <button class="filter-tab active" onclick="setRwtFilter('Semua',this,'owner')">Semua</button>
+              <button class="filter-tab" onclick="setRwtFilter('Lunas',this,'owner')">Lunas</button>
+              <button class="filter-tab" onclick="setRwtFilter('Belum Lunas',this,'owner')">Belum Lunas</button>
+            </div>
+            <span id="rwt-owner-count" style="font-size:13px;color:var(--gray-500)"></span>
+          </div>
+          <div class="card" style="padding:0;overflow:hidden">
+            <table class="trx-table" id="owner-trx-table">
+              <thead><tr><th>TRANSAKSI</th><th>MEJA</th><th>TOTAL</th><th>PEMBAYARAN</th></tr></thead>
+              <tbody id="owner-trx-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="owner-rwt-detail" class="owner-rwt-detail">
+          <div class="empty-state"><div class="empty-icon">🧾</div><p>Pilih transaksi.</p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════ -->
+<!-- Modal Tambah/Ubah Menu dengan Upload Gambar -->
+<div class="modal-overlay hidden" id="menu-modal">
+  <div class="modal">
+    <h3 id="modal-title">Tambah Menu</h3>
+    <div class="form-group">
+      <label>Nama Menu</label>
+      <input type="text" id="modal-name" placeholder="Nama menu"/>
+    </div>
+    <div class="form-group">
+      <label>Kategori</label>
+      <select id="modal-cat">
+        <option value="Makanan">Makanan</option>
+        <option value="Minuman">Minuman</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Harga (Rp)</label>
+      <input type="number" id="modal-price" placeholder="Contoh: 15000" min="0"/>
+    </div>
+    <div class="form-group">
+      <label>Foto Menu</label>
+      <div class="menu-img-upload-box" onclick="document.getElementById('modal-img-file').click()">
+        <input type="file" id="modal-img-file" accept="image/*" style="display:none" onchange="previewMenuImg(event)"/>
+        <div id="modal-img-preview">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <div style="font-size:12px;color:#64748B;font-weight:600;margin-top:4px">Klik untuk upload foto</div>
+          <div style="font-size:11px;color:#94A3B8">PNG, JPG atau WEBP</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('menu-modal')">Batal</button>
+      <button class="btn-save" onclick="saveMenu()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Hapus Menu -->
+<div class="modal-overlay hidden" id="confirm-modal">
+  <div class="modal confirm-modal">
+    <h3 id="confirm-title">Konfirmasi Hapus</h3>
+    <p id="confirm-msg">Apakah Anda yakin ingin menghapus menu ini?</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('confirm-modal')">Batal</button>
+      <button class="btn-danger" id="confirm-action-btn">Hapus</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Notification Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- External Modular Application Script -->
+<script src="js/app.js"></script>
+</body>
+</html>
